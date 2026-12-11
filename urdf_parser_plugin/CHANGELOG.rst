@@ -2,6 +2,19 @@
 Changelog for package urdf_parser_plugin
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Remove deprecated urdf/model.h and urdf_parser_plugin/parser.h (`#64 <https://github.com/ros2/urdf/issues/64>`_)
+  These headers have been deprecated since
+  https://github.com/ros2/urdf/pull/39 (Kilted) in favor of
+  `urdf/model.hpp` and `urdf_parser_plugin/parser.hpp`.
+* Remove custom ament_cppcheck usage. (`#62 <https://github.com/ros2/urdf/issues/62>`_)
+  ament_cppcheck has been effectively dead since 2022, when it was disabled for
+  the 2.x versions having very long scan times.  We haven't seemed to miss it
+  in the intervening 4 years, so I think it is time to stop using it at all.
+  Remove the custom ament_cppcheck setup in this repository.
+* Contributors: Chris Lalancette, Christophe Bedard
+
 2.14.1 (2026-09-16)
 -------------------
 * Include what you use (`#58 <https://github.com/ros2/urdf/issues/58>`_)
