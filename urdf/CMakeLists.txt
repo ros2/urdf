@@ -101,6 +101,16 @@ if(BUILD_TESTING)
 
   add_definitions(-D_TEST_RESOURCES_DIR_PATH="${CMAKE_CURRENT_SOURCE_DIR}/test/")
 
+  ament_add_gtest(test_log_messages
+    test/test_log_messages.cpp
+    APPEND_ENV "AMENT_PREFIX_PATH=${mock_install_path}"
+  )
+  if(TARGET test_log_messages)
+    target_link_libraries(test_log_messages
+      ${PROJECT_NAME} rcutils::rcutils ament_cmake_ros_core::ament_ros_cxx_standard)
+    add_dependencies(test_log_messages "${mock_install_target}")
+  endif()
+
   ament_add_gtest(test_robot_model_parser
     test/test_robot_model_parser.cpp
   )

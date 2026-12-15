@@ -116,7 +116,7 @@ bool Model::initFile(const std::string & filename)
     return Model::initString(xml_string);
   } else {
     RCUTILS_LOG_WARN_NAMED(
-      "urdf", "Could not open file [%s] for parsing.\n", filename.c_str());
+      "urdf", "Could not open file [%s] for parsing.", filename.c_str());
     return false;
   }
 }
@@ -129,7 +129,7 @@ ModelImplementation::load_plugin(const std::string & plugin_name)
     plugin_instance = loader_.createUniqueInstance(plugin_name);
   } catch (const pluginlib::CreateClassException &) {
     RCUTILS_LOG_ERROR_NAMED(
-      "urdf", "Failed to load urdf_parser_plugin [%s]\n", plugin_name.c_str());
+      "urdf", "Failed to load urdf_parser_plugin [%s]", plugin_name.c_str());
   }
   return plugin_instance;
 }
@@ -167,7 +167,7 @@ bool Model::initString(const std::string & data)
 
   if (!best_plugin) {
     RCUTILS_LOG_WARN_NAMED(
-      "urdf", "No plugin found for given robot description.\n");
+      "urdf", "No plugin found for given robot description.");
     return false;
   }
 
@@ -176,7 +176,7 @@ bool Model::initString(const std::string & data)
   // copy data from model into this object
   if (!model) {
     RCUTILS_LOG_WARN_NAMED(
-      "urdf", "Failed to parse robot description using: %s\n", best_plugin_name.c_str());
+      "urdf", "Failed to parse robot description using: %s", best_plugin_name.c_str());
     return false;
   }
 
