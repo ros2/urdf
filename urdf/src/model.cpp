@@ -37,6 +37,7 @@
 #include <cstddef>
 #include <fstream>
 #include <limits>
+#include <memory>
 #include <string>
 #include <utility>
 #include <vector>
@@ -86,7 +87,7 @@ Model & Model::operator=(const Model & other)
 }
 
 Model::Model(Model && other) noexcept
-: ModelInterface(other), impl_(std::exchange(other.impl_, nullptr)) {}
+: ModelInterface(std::move(other)), impl_(std::exchange(other.impl_, nullptr)) {}
 
 Model & Model::operator=(Model && other) noexcept
 {
@@ -141,6 +142,11 @@ bool Model::initString(const std::string & data)
   size_t best_score = std::numeric_limits<size_t>::max();
   auto best_plugin = pluginlib::UniquePtr<urdf::URDFParser>{nullptr};
   std::string best_plugin_name;
+
+  // A moved-from model has no implementation: create a new one.
+  if (!impl_) {
+    impl_ = std::make_unique<ModelImplementation>();
+  }
 
   // Figure out what plugins might handle this format
   for (const std::string & plugin_name : impl_->loader_.getDeclaredClasses()) {

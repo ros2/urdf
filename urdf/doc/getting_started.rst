@@ -65,6 +65,7 @@ it had before the call.
 On success, the previous contents are replaced.
 
 ``urdf::Model`` can be copied and moved.
+A moved-from model can be loaded again with ``initFile()`` or ``initString()``.
 
 Reading the model
 -----------------
