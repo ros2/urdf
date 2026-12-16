@@ -46,12 +46,15 @@ namespace urdf
 // PIMPL Forward Declaration
 class ModelImplementation;
 
-/// \brief Populates itself based on a robot descripton
+/// \brief Populates itself based on a robot description
 ///
 /// This class uses `urdf_parser_plugin` to parse the given robot description.
 /// The chosen plugin is the one that reports the most confident score.
 /// There is no way to override this choice except by uninstalling undesirable
 /// parser plugins.
+///
+/// On error, the parse error is printed on the console and the model keeps
+/// the contents it had before the call.
 class Model : public ModelInterface
 {
 public:
@@ -67,9 +70,13 @@ public:
   URDF_EXPORT Model & operator=(Model && other)noexcept;
 
   /// \brief Load Model given a filename
+  /// \param[in] filename Path of the file with the robot description.
+  /// \return true on success, false if the file cannot be read or parsed.
   URDF_EXPORT bool initFile(const std::string & filename);
 
-  /// \brief Load Model from a XML-string
+  /// \brief Load Model from a string with the robot description
+  /// \param[in] xmlstring The robot description, for example URDF XML.
+  /// \return true on success, false if the string cannot be parsed.
   URDF_EXPORT bool initString(const std::string & xmlstring);
 
 private:
